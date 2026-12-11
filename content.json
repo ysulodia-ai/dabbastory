@@ -1,0 +1,146 @@
+{
+  "brandName": "Dabba Story",
+  "creator": "Nilanjana",
+  "handle": "@the_dabbastory",
+  "headlineLine1": "Food that feels",
+  "headlineLine2": "like home.",
+  "tagline": "Food \u2022 Recipes \u2022 Everyday Inspiration",
+  "intro": "Easy, family-friendly recipes using accessible ingredients, shared through a faceless filming style and clear voiceovers. Everyday food inspiration, made simple.",
+  "about": "Hello, I'm Nilanjana \u2014 the creator behind Dabba Story. I share approachable recipes and everyday food inspiration using accessible ingredients, a faceless filming style and voiceovers. My aim is to make home cooking feel simple, enjoyable and achievable.",
+  "email": "dominicdesign3@gmail.com",
+  "socials": {
+    "instagram": "https://www.instagram.com/the_dabbastory/",
+    "facebook": "",
+    "youtube": "",
+    "threads": ""
+  },
+  "heroImage": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=90",
+  "aboutImage": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85",
+  "stats": [
+    {
+      "value": "170,091",
+      "label": "Views",
+      "note": "Instagram \u00b7 30-day snapshot"
+    },
+    {
+      "value": "121,832",
+      "label": "Viewers",
+      "note": "Instagram \u00b7 30-day snapshot"
+    },
+    {
+      "value": "161,042",
+      "label": "Non-follower views",
+      "note": "Instagram \u00b7 30-day snapshot"
+    },
+    {
+      "value": "2,008",
+      "label": "Followers",
+      "note": "Instagram"
+    }
+  ],
+  "insights": [
+    {
+      "value": "94.7%",
+      "label": "Views from non-followers"
+    },
+    {
+      "value": "96.4%",
+      "label": "Audience in India"
+    },
+    {
+      "value": "42.1%",
+      "label": "Audience aged 25\u201334"
+    },
+    {
+      "value": "32.5%",
+      "label": "Audience aged 35\u201344"
+    }
+  ],
+  "gender": "Men 54.2% \u00b7 Women 45.8%",
+  "ageGroups": "13\u201317: 0.3% \u00b7 18\u201324: 11.4% \u00b7 25\u201334: 42.1% \u00b7 35\u201344: 32.5% \u00b7 45\u201354: 10.1% \u00b7 55\u201364: 2.6% \u00b7 65+: 1.0%",
+  "cities": "Delhi 3.6% \u00b7 Ahmedabad 2.8% \u00b7 Mumbai 2.2% \u00b7 Pune 2.2% \u00b7 Chennai 2.0%",
+  "languages": "Hindi 48.1% \u00b7 English 26.2% \u00b7 Gujarati 6.0% \u00b7 Marathi 5.6% \u00b7 Tamil 3.5%",
+  "brands": [
+    "Daawat",
+    "Bluebird",
+    "Swadeshi Blessings",
+    "Desi Farms",
+    "Sanvito",
+    "Kudrat",
+    "Sweetch"
+  ],
+  "categories": [
+    {
+      "title": "Everyday meals",
+      "caption": "Simple ideas for everyday cooking",
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=85",
+      "url": ""
+    },
+    {
+      "title": "Home-style recipes",
+      "caption": "Familiar flavours, made at home",
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85",
+      "url": ""
+    },
+    {
+      "title": "Fresh & colourful",
+      "caption": "Easy inspiration with accessible ingredients",
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=85",
+      "url": ""
+    },
+    {
+      "title": "Snacks & sides",
+      "caption": "Little bites and tasty additions",
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85",
+      "url": ""
+    },
+    {
+      "title": "Sweet treats",
+      "caption": "A little something to finish with",
+      "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85",
+      "url": ""
+    }
+  ],
+  "reels": [
+    {
+      "title": "Recipe stories",
+      "caption": "Quick bites of everyday food inspiration",
+      "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=85",
+      "url": ""
+    },
+    {
+      "title": "Fresh & flavourful",
+      "caption": "Simple ingredients, inviting plates",
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85",
+      "url": ""
+    },
+    {
+      "title": "Sweet moments",
+      "caption": "Desserts and little indulgences",
+      "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85",
+      "url": ""
+    },
+    {
+      "title": "Snack inspiration",
+      "caption": "Easy ideas to enjoy and share",
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=85",
+      "url": ""
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "A thoughtful way to bring food stories and products together.",
+      "by": "Brand collaboration"
+    },
+    {
+      "quote": "Approachable recipes with an inviting, homely feel.",
+      "by": "Community feedback"
+    },
+    {
+      "quote": "Content that makes everyday cooking feel inspiring.",
+      "by": "Dabba Story"
+    }
+  ],
+  "collabTitle": "Let's create something delicious together!",
+  "collabText": "Looking for paid collaborations, brand partnerships or sponsored content? Let's create thoughtful food stories for your brand."
+}
