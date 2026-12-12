@@ -34,6 +34,34 @@ content:
       - name: about
         label: About the creator
         type: text
+
+      - name: banners
+        label: Homepage banners
+        type: object
+        list: true
+        fields:
+          - name: headlineLine1
+            label: Headline line 1
+            type: string
+          - name: headlineLine2
+            label: Headline line 2
+            type: string
+          - name: tagline
+            label: Tagline
+            type: string
+          - name: intro
+            label: Banner description
+            type: text
+          - name: image
+            label: Banner image
+            type: image
+          - name: buttonText
+            label: Button text
+            type: string
+          - name: buttonUrl
+            label: Button link
+            type: string
+
       - name: socials
         label: Social media links
         type: object
@@ -46,12 +74,14 @@ content:
             type: string
           - name: threads
             type: string
+
       - name: heroImage
         label: Homepage hero image
         type: image
       - name: aboutImage
         label: Creator profile image
         type: image
+
       - name: stats
         label: Instagram performance metrics
         type: object
@@ -63,6 +93,7 @@ content:
             type: string
           - name: note
             type: string
+
       - name: insights
         label: Audience highlights
         type: object
@@ -72,6 +103,13 @@ content:
             type: string
           - name: label
             type: string
+
+      - name: reportingPeriod
+        label: Insights reporting period
+        type: string
+      - name: lastUpdated
+        label: Insights last updated
+        type: string
       - name: gender
         label: Gender distribution
         type: string
@@ -84,10 +122,27 @@ content:
       - name: languages
         label: Audience languages
         type: text
+
       - name: brands
-        label: Brand collaborations
+        label: Brand collaborations (names)
         type: string
         list: true
+
+      - name: brandPartners
+        label: Brand partner logos and links
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Brand name
+            type: string
+          - name: logo
+            label: Brand logo
+            type: image
+          - name: url
+            label: Brand website
+            type: string
+
       - name: categories
         label: Food categories
         type: object
@@ -102,6 +157,28 @@ content:
           - name: url
             label: Link URL
             type: string
+
+      - name: recipes
+        label: Featured recipes
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Recipe name
+            type: string
+          - name: category
+            label: Recipe category
+            type: string
+          - name: description
+            label: Recipe description
+            type: text
+          - name: image
+            label: Recipe photograph
+            type: image
+          - name: url
+            label: Recipe or Instagram link
+            type: string
+
       - name: reels
         label: Reels and videos
         type: object
@@ -117,6 +194,7 @@ content:
           - name: url
             label: Video URL
             type: string
+
       - name: testimonials
         label: Testimonials and quotes
         type: object
@@ -127,6 +205,7 @@ content:
           - name: by
             label: Attribution
             type: string
+
       - name: collabTitle
         label: Collaboration banner heading
         type: string
