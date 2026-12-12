@@ -1,13 +1,13 @@
+
 {
   "brandName": "Dabba Story",
   "creator": "Nilanjana",
   "handle": "@the_dabbastory",
   "headlineLine1": "Food that feels",
   "headlineLine2": "like home.",
-  "tagline": "Food \u2022 Recipes \u2022 Everyday Inspiration",
+  "tagline": "Food • Recipes • Everyday Inspiration",
   "intro": "Easy, family-friendly recipes using accessible ingredients, shared through a faceless filming style and clear voiceovers. Everyday food inspiration, made simple.",
-  "about": "Hello, I'm Nilanjana \u2014 the creator behind Dabba Story. I share approachable recipes and everyday food inspiration using accessible ingredients, a faceless filming style and voiceovers. My aim is to make home cooking feel simple, enjoyable and achievable.",
-  "email": "dominicdesign3@gmail.com",
+  "about": "Hello, I'm Nilanjana — the creator behind Dabba Story. I share approachable recipes and everyday food inspiration using accessible ingredients, a faceless filming style and voiceovers. My aim is to make home cooking feel simple, enjoyable and achievable.",
   "socials": {
     "instagram": "https://www.instagram.com/the_dabbastory/",
     "facebook": "",
@@ -20,17 +20,17 @@
     {
       "value": "170,091",
       "label": "Views",
-      "note": "Instagram \u00b7 30-day snapshot"
+      "note": "Instagram · 30-day snapshot"
     },
     {
       "value": "121,832",
       "label": "Viewers",
-      "note": "Instagram \u00b7 30-day snapshot"
+      "note": "Instagram · 30-day snapshot"
     },
     {
       "value": "161,042",
       "label": "Non-follower views",
-      "note": "Instagram \u00b7 30-day snapshot"
+      "note": "Instagram · 30-day snapshot"
     },
     {
       "value": "2,008",
@@ -49,17 +49,17 @@
     },
     {
       "value": "42.1%",
-      "label": "Audience aged 25\u201334"
+      "label": "Audience aged 25–34"
     },
     {
       "value": "32.5%",
-      "label": "Audience aged 35\u201344"
+      "label": "Audience aged 35–44"
     }
   ],
-  "gender": "Men 54.2% \u00b7 Women 45.8%",
-  "ageGroups": "13\u201317: 0.3% \u00b7 18\u201324: 11.4% \u00b7 25\u201334: 42.1% \u00b7 35\u201344: 32.5% \u00b7 45\u201354: 10.1% \u00b7 55\u201364: 2.6% \u00b7 65+: 1.0%",
-  "cities": "Delhi 3.6% \u00b7 Ahmedabad 2.8% \u00b7 Mumbai 2.2% \u00b7 Pune 2.2% \u00b7 Chennai 2.0%",
-  "languages": "Hindi 48.1% \u00b7 English 26.2% \u00b7 Gujarati 6.0% \u00b7 Marathi 5.6% \u00b7 Tamil 3.5%",
+  "gender": "Men 54.2% · Women 45.8%",
+  "ageGroups": "13–17: 0.3% · 18–24: 11.4% · 25–34: 42.1% · 35–44: 32.5% · 45–54: 10.1% · 55–64: 2.6% · 65+: 1.0%",
+  "cities": "Delhi 3.6% · Ahmedabad 2.8% · Mumbai 2.2% · Pune 2.2% · Chennai 2.0%",
+  "languages": "Hindi 48.1% · English 26.2% · Gujarati 6.0% · Marathi 5.6% · Tamil 3.5%",
   "brands": [
     "Daawat",
     "Bluebird",
@@ -142,5 +142,28 @@
     }
   ],
   "collabTitle": "Let's create something delicious together!",
-  "collabText": "Looking for paid collaborations, brand partnerships or sponsored content? Let's create thoughtful food stories for your brand."
+  "collabText": "Looking for paid collaborations, brand partnerships or sponsored content? Let's create thoughtful food stories for your brand.",
+  "banners": [
+    {
+      "headlineLine1": "Food that feels",
+      "headlineLine2": "like home.",
+      "tagline": "Food • Recipes • Everyday Inspiration",
+      "intro": "Easy, family-friendly recipes using accessible ingredients, shared through a faceless filming style and clear voiceovers. Everyday food inspiration, made simple.",
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=90",
+      "buttonText": "Explore recipes",
+      "buttonUrl": "#recipes"
+    }
+  ],
+  "recipes": [],
+  "brandPartners": [
+    {"name": "Daawat", "logo": "", "url": ""},
+    {"name": "Bluebird", "logo": "", "url": ""},
+    {"name": "Swadeshi Blessings", "logo": "", "url": ""},
+    {"name": "Desi Farms", "logo": "", "url": ""},
+    {"name": "Sanvito", "logo": "", "url": ""},
+    {"name": "Kudrat", "logo": "", "url": ""},
+    {"name": "Sweetch", "logo": "", "url": ""}
+  ],
+  "reportingPeriod": "30-day snapshot",
+  "lastUpdated": ""
 }
