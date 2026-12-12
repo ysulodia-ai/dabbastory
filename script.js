@@ -1,37 +1,206 @@
-let baseContent={},content={},activeTab="basic";const $=s=>document.querySelector(s);const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const url=v=>/^https?:\/\//i.test(v||"")?v:"#";
-async function init(){const r=await fetch("content.json");baseContent=await r.json();content=JSON.parse(localStorage.getItem("dabbaStoryEdits")||"null")||structuredClone(baseContent);render();document.getElementById("year").textContent=new Date().getFullYear()}
-function render(){
-$("#heroLine1").textContent=content.headlineLine1;$("#heroLine2").textContent=content.headlineLine2;$("#tagline").textContent=content.tagline;$("#intro").textContent=content.intro;$("#creator").textContent=content.creator;$("#handle").textContent=content.handle;$("#heroImage").src=url(content.heroImage);$("#aboutImage").src=url(content.aboutImage);$("#aboutText").textContent=content.about;$("#aboutCreator").textContent=content.creator;$("#aboutHandle").textContent=content.handle;$("#gender").textContent=content.gender;$("#ageGroups").textContent=content.ageGroups;$("#cities").textContent=content.cities;$("#languages").textContent=content.languages;$("#collabTitle").textContent=content.collabTitle;$("#collabText").textContent=content.collabText;$("#emailLink").textContent=content.email;$("#emailLink").href="mailto:"+content.email;
-$("#statsRibbon").innerHTML=content.stats.map(s=>`<div class="stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span><small>${esc(s.note)}</small></div>`).join("");
-$("#metricGrid").innerHTML=content.stats.map(s=>`<div class="metric"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span><small>${esc(s.note)}</small></div>`).join("");
-$("#insightGrid").innerHTML=content.insights.map(s=>`<div class="insight"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join("");
-$("#categoryGrid").innerHTML=content.categories.map(c=>`<article class="category-card"><img src="${url(c.image)}" alt="${esc(c.title)}"><a href="${url(c.url)}" ${c.url?'target="_blank" rel="noreferrer"':''}><span>${esc(c.title)}</span><b>↗</b></a></article>`).join("");
-$("#reelGrid").innerHTML=content.reels.map(r=>`<a class="reel-card" href="${url(r.url)}" ${r.url?'target="_blank" rel="noreferrer"':''}><img src="${url(r.image)}" alt="${esc(r.title)}"><span class="play">▶</span><span class="reel-copy"><b>${esc(r.title)}</b><small>${esc(r.caption)}</small></span></a>`).join("");
-$("#brandCloud").innerHTML=content.brands.map(b=>`<span>${esc(b)}</span>`).join("");
-document.querySelectorAll("[data-social]").forEach(a=>{let u=content.socials[a.dataset.social]||"";a.href=url(u);a.classList.toggle("disabled",!u);a.title=u?"Open "+a.dataset.social:"Add "+a.dataset.social+" URL in Edit website";a.onclick=e=>{if(!u)e.preventDefault()}});
-showQuote(0);$("#year").textContent=new Date().getFullYear();
+
+const $ = (s) => document.querySelector(s);
+const safe = (v) => String(v ?? "");
+const esc = (v) => safe(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const validUrl = (v) => {
+  try {
+    const u = new URL(v, location.href);
+    return ["http:","https:"].includes(u.protocol) ? u.href : "";
+  } catch {
+    return "";
+  }
+};
+
+async function loadContent() {
+  try {
+    const response = await fetch("content.json", {cache:"no-store"});
+    if (!response.ok) throw new Error("Unable to load website content");
+    const content = await response.json();
+    render(content);
+  } catch (error) {
+    console.error(error);
+    document.body.classList.add("content-error");
+  }
 }
-function showQuote(i){let q=content.testimonials[i]||content.testimonials[0];$("#quoteText").textContent=q.quote;$("#quoteBy").textContent="— "+q.by;document.querySelectorAll("[data-quote]").forEach(b=>b.classList.toggle("selected",+b.dataset.quote===i))}
-document.querySelectorAll("[data-quote]").forEach(b=>b.addEventListener("click",()=>showQuote(+b.dataset.quote)));
-const basicFields=[["brandName","Brand name"],["creator","Creator name"],["handle","Social handle"],["headlineLine1","Hero headline — first line"],["headlineLine2","Hero headline — second line"],["tagline","Tagline"],["intro","Hero introduction"],["about","About the creator"],["email","Enquiry email"],["heroImage","Hero image URL"],["aboutImage","About image URL"],["collabTitle","Collaboration banner title"],["collabText","Collaboration banner text"]];
-const socialFields=[["socials.instagram","Instagram URL"],["socials.facebook","Facebook URL"],["socials.youtube","YouTube URL"],["socials.threads","Threads URL"]];
-const insightFields=[["gender","Gender split"],["ageGroups","Age groups"],["cities","Top cities"],["languages","Top languages"]];
-function makeEditorField(k,label,v,area=false){return `<label>${label}${area?`<textarea data-key="${k}" rows="3">${esc(v)}</textarea>`:`<input data-key="${k}" value="${esc(v)}">`}</label>`}
-function renderEditor(tab){activeTab=tab;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));let h="";
-if(tab==="basic"){h=basicFields.map(([k,l])=>makeEditorField(k,l,content[k],["intro","about","collabText"].includes(k))).join("")}
-if(tab==="social"){h=socialFields.map(([k,l])=>makeEditorField(k,l,content.socials[k.split(".")[1]])).join("")+`<p class="muted">Only Instagram was supplied in the media kit. Paste your official Facebook, YouTube and Threads URLs when ready.</p>`}
-if(tab==="insights"){h=insightFields.map(([k,l])=>makeEditorField(k,l,content[k],true)).join("")+content.stats.map((s,i)=>`<div class="editor-subtitle">Performance metric ${i+1}</div>${makeEditorField("stats."+i+".value","Value",s.value)}${makeEditorField("stats."+i+".label","Label",s.label)}${makeEditorField("stats."+i+".note","Context",s.note)}`).join("")+content.insights.map((s,i)=>`<div class="editor-subtitle">Audience insight ${i+1}</div>${makeEditorField("insights."+i+".value","Value",s.value)}${makeEditorField("insights."+i+".label","Label",s.label)}`).join("")}
-if(tab==="content"){h+=`<div class="editor-subtitle">Brand names — separate with commas</div>${makeEditorField("brands","Brand partners",content.brands.join(", "),true)}`;h+=content.categories.map((c,i)=>`<div class="editor-subtitle">Recipe category ${i+1}</div>${makeEditorField("categories."+i+".title","Title",c.title)}${makeEditorField("categories."+i+".caption","Caption",c.caption)}${makeEditorField("categories."+i+".image","Image URL",c.image)}${makeEditorField("categories."+i+".url","Link URL",c.url)}`).join("");h+=content.reels.map((r,i)=>`<div class="editor-subtitle">Video / reel card ${i+1}</div>${makeEditorField("reels."+i+".title","Title",r.title)}${makeEditorField("reels."+i+".caption","Caption",r.caption)}${makeEditorField("reels."+i+".image","Thumbnail URL",r.image)}${makeEditorField("reels."+i+".url","Instagram / YouTube video URL",r.url)}`).join("");h+=content.testimonials.map((t,i)=>`<div class="editor-subtitle">Quote ${i+1}</div>${makeEditorField("testimonials."+i+".quote","Quote",t.quote,true)}${makeEditorField("testimonials."+i+".by","Attribution",t.by)}`).join("")}
-$("#editorFields").innerHTML=h}
-function setPath(obj,path,value){let parts=path.split("."),last=parts.pop(),ref=obj;for(const p of parts)ref=ref[p];if(path==="brands")value=value.split(",").map(x=>x.trim()).filter(Boolean);ref[last]=value}
-function openEditor(){renderEditor("basic");$("#editor").classList.add("open");$("#editorBackdrop").classList.add("open")}
-function closeEditor(){$("#editor").classList.remove("open");$("#editorBackdrop").classList.remove("open")}
-$("#openEditor").onclick=openEditor;$("#closeEditor").onclick=closeEditor;$("#editorBackdrop").onclick=closeEditor;
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>renderEditor(b.dataset.tab));
-$("#saveChanges").onclick=()=>{document.querySelectorAll("[data-key]").forEach(e=>setPath(content,e.dataset.key,e.value));localStorage.setItem("dabbaStoryEdits",JSON.stringify(content));render();alert("Saved in this browser. Export content.json and upload it to GitHub to publish these changes for all visitors.")};
-$("#exportJson").onclick=()=>{let blob=new Blob([JSON.stringify(content,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="content.json";a.click();URL.revokeObjectURL(a.href)};
-$("#importJson").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{content=JSON.parse(await f.text());localStorage.setItem("dabbaStoryEdits",JSON.stringify(content));render();renderEditor(activeTab);alert("Content imported. Review and save your changes.")}catch{alert("Could not read this JSON file.")}e.target.value=""};
-$("#resetContent").onclick=()=>{if(confirm("Reset all content to the original Dabba Story template?")){localStorage.removeItem("dabbaStoryEdits");location.reload()}};
-$("#menuToggle").onclick=()=>$("#mainNav").classList.toggle("open");document.querySelectorAll("#mainNav a").forEach(a=>a.onclick=()=>$("#mainNav").classList.remove("open"));
-$("#contactForm").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),sub=encodeURIComponent("Dabba Story collaboration enquiry — "+f.get("brand")),body=encodeURIComponent("Name: "+f.get("name")+"\nEmail: "+f.get("email")+"\nBrand: "+f.get("brand")+"\n\n"+f.get("message"));location.href="mailto:"+content.email+"?subject="+sub+"&body="+body};
-init();
+
+function render(content) {
+  const banners = content.banners?.length ? content.banners : [{
+    headlineLine1: content.headlineLine1,
+    headlineLine2: content.headlineLine2,
+    tagline: content.tagline,
+    intro: content.intro,
+    image: content.heroImage
+  }];
+
+  let bannerIndex = 0;
+
+  const showBanner = (index) => {
+    const banner = banners[index] || banners[0];
+    $("#heroLine1").textContent = banner.headlineLine1 || content.headlineLine1 || "";
+    $("#heroLine2").textContent = banner.headlineLine2 || content.headlineLine2 || "";
+    $("#tagline").textContent = banner.tagline || content.tagline || "";
+    $("#intro").textContent = banner.intro || content.intro || "";
+    $("#heroImage").src = validUrl(banner.image || content.heroImage);
+  };
+
+  showBanner(0);
+
+  if (banners.length > 1) {
+    window.setInterval(() => {
+      bannerIndex = (bannerIndex + 1) % banners.length;
+      showBanner(bannerIndex);
+    }, 6500);
+  }
+
+  $("#creator").textContent = content.creator || "";
+  $("#handle").textContent = content.handle || "";
+  $("#aboutText").textContent = content.about || "";
+  $("#aboutCreator").textContent = content.creator || "";
+  $("#aboutHandle").textContent = content.handle || "";
+  $("#aboutImage").src = validUrl(content.aboutImage);
+
+  $("#collabTitle").textContent = content.collabTitle || "";
+  $("#collabText").textContent = content.collabText || "";
+
+  $("#gender").textContent = content.gender || "";
+  $("#ageGroups").textContent = content.ageGroups || "";
+  $("#cities").textContent = content.cities || "";
+  $("#languages").textContent = content.languages || "";
+
+  $("#reportingPeriod").textContent =
+    `Instagram Professional Dashboard · ${content.reportingPeriod || "Reporting snapshot"}${content.lastUpdated ? " · Updated " + content.lastUpdated : ""}`;
+
+  const nonFollower = (content.insights || []).find(x => /non.follow/i.test(x.label || ""));
+  if (nonFollower) $("#discoveryPercent").textContent = nonFollower.value;
+
+  $("#statsRibbon").innerHTML = (content.stats || []).map(s =>
+    `<div class="stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span><small>${esc(s.note)}</small></div>`
+  ).join("");
+
+  $("#metricGrid").innerHTML = (content.stats || []).map(s =>
+    `<div class="metric"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span><small>${esc(s.note)}</small></div>`
+  ).join("");
+
+  $("#insightGrid").innerHTML = (content.insights || []).map(s =>
+    `<div class="insight"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`
+  ).join("");
+
+  $("#categoryGrid").innerHTML = (content.categories || []).map(c => {
+    const image = validUrl(c.image);
+    const href = validUrl(c.url);
+
+    return `<article class="category-card">
+      ${image ? `<img src="${image}" alt="${esc(c.title)}" loading="lazy">` : ""}
+      <div class="category-copy">
+        <h3>${esc(c.title)}</h3>
+        <p>${esc(c.caption)}</p>
+        ${href ? `<a href="${href}" target="_blank" rel="noopener">Explore ↗</a>` : ""}
+      </div>
+    </article>`;
+  }).join("");
+
+  $("#recipeGrid").innerHTML = (content.recipes || []).filter(r => r.title || r.image).map(r => {
+    const image = validUrl(r.image);
+    const href = validUrl(r.url);
+
+    return `<article class="recipe-card">
+      ${image ? `<img src="${image}" alt="${esc(r.title)}" loading="lazy">` : ""}
+      <div>
+        <span class="eyebrow">${esc(r.category || "RECIPE")}</span>
+        <h3>${esc(r.title)}</h3>
+        <p>${esc(r.description)}</p>
+        ${href ? `<a href="${href}" target="_blank" rel="noopener">View recipe ↗</a>` : ""}
+      </div>
+    </article>`;
+  }).join("");
+
+  $("#reelGrid").innerHTML = (content.reels || []).map(r => {
+    const image = validUrl(r.image);
+    const href = validUrl(r.url);
+
+    const body = `
+      ${image ? `<img src="${image}" alt="${esc(r.title)}" loading="lazy">` : ""}
+      <span class="play" aria-hidden="true">▶</span>
+      <span class="reel-copy">
+        <b>${esc(r.title)}</b>
+        <small>${esc(r.caption)}</small>
+      </span>`;
+
+    return href
+      ? `<a class="reel-card" href="${href}" target="_blank" rel="noopener">${body}</a>`
+      : `<div class="reel-card reel-card-static">${body}</div>`;
+  }).join("");
+
+  const partners = content.brandPartners?.length
+    ? content.brandPartners
+    : (content.brands || []).map(name => ({name}));
+
+  $("#brandCloud").innerHTML = partners.map(b => {
+    const logo = validUrl(b.logo);
+    const href = validUrl(b.url);
+
+    const inner = logo
+      ? `<img src="${logo}" alt="${esc(b.name)}" loading="lazy">`
+      : `<span>${esc(b.name)}</span>`;
+
+    return href
+      ? `<a class="brand-partner" href="${href}" target="_blank" rel="noopener">${inner}</a>`
+      : `<div class="brand-partner">${inner}</div>`;
+  }).join("");
+
+  const quotes = content.testimonials || [];
+
+  function showQuote(i) {
+    if (!quotes.length) return;
+
+    const q = quotes[i] || quotes[0];
+
+    $("#quoteText").textContent = q.quote || "";
+    $("#quoteBy").textContent = q.by ? "— " + q.by : "";
+
+    document.querySelectorAll("[data-quote]").forEach(b =>
+      b.classList.toggle("selected", Number(b.dataset.quote) === i)
+    );
+  }
+
+  document.querySelectorAll("[data-quote]").forEach(b =>
+    b.addEventListener("click", () => showQuote(Number(b.dataset.quote)))
+  );
+
+  showQuote(0);
+
+  document.querySelectorAll("[data-social]").forEach(a => {
+    const href = validUrl(content.socials?.[a.dataset.social]);
+
+    if (href) {
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener";
+    } else {
+      a.removeAttribute("href");
+      a.classList.add("disabled");
+    }
+  });
+
+  $("#year").textContent = new Date().getFullYear();
+}
+
+$("#menuToggle").addEventListener("click", () => {
+  const open = $("#mainNav").classList.toggle("open");
+  $("#menuToggle").setAttribute("aria-expanded", String(open));
+});
+
+document.querySelectorAll("#mainNav a").forEach(a =>
+  a.addEventListener("click", () => $("#mainNav").classList.remove("open"))
+);
+
+$("#contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  $("#formNote").textContent =
+    "Thank you. The secure enquiry service will be activated before the website launch. For now, please contact Dabba Story through Instagram.";
+
+  $("#formNote").classList.add("form-notice");
+});
+
+loadContent();
