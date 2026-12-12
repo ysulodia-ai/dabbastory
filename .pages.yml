@@ -13,6 +13,15 @@ content:
       - name: brandName
         label: Brand name
         type: string
+
+      - name: logo
+        label: Main Dabba Story logo
+        type: image
+
+      - name: mobileLogo
+        label: Mobile Dabba Story logo
+        type: image
+
       - name: creator
         label: Creator name
         type: string
