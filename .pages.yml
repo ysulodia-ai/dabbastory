@@ -1,0 +1,139 @@
+
+media:
+  input: assets/uploads
+  output: assets/uploads
+
+content:
+  - name: website
+    label: Website content
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - name: brandName
+        label: Brand name
+        type: string
+      - name: creator
+        label: Creator name
+        type: string
+      - name: handle
+        label: Instagram handle
+        type: string
+      - name: headlineLine1
+        label: Homepage headline — line 1
+        type: string
+      - name: headlineLine2
+        label: Homepage headline — line 2
+        type: string
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: intro
+        label: Homepage introduction
+        type: text
+      - name: about
+        label: About the creator
+        type: text
+      - name: socials
+        label: Social media links
+        type: object
+        fields:
+          - name: instagram
+            type: string
+          - name: facebook
+            type: string
+          - name: youtube
+            type: string
+          - name: threads
+            type: string
+      - name: heroImage
+        label: Homepage hero image
+        type: image
+      - name: aboutImage
+        label: Creator profile image
+        type: image
+      - name: stats
+        label: Instagram performance metrics
+        type: object
+        list: true
+        fields:
+          - name: value
+            type: string
+          - name: label
+            type: string
+          - name: note
+            type: string
+      - name: insights
+        label: Audience highlights
+        type: object
+        list: true
+        fields:
+          - name: value
+            type: string
+          - name: label
+            type: string
+      - name: gender
+        label: Gender distribution
+        type: string
+      - name: ageGroups
+        label: Audience age groups
+        type: text
+      - name: cities
+        label: Top audience cities
+        type: text
+      - name: languages
+        label: Audience languages
+        type: text
+      - name: brands
+        label: Brand collaborations
+        type: string
+        list: true
+      - name: categories
+        label: Food categories
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: caption
+            type: text
+          - name: image
+            type: image
+          - name: url
+            label: Link URL
+            type: string
+      - name: reels
+        label: Reels and videos
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: caption
+            type: text
+          - name: image
+            label: Video thumbnail
+            type: image
+          - name: url
+            label: Video URL
+            type: string
+      - name: testimonials
+        label: Testimonials and quotes
+        type: object
+        list: true
+        fields:
+          - name: quote
+            type: text
+          - name: by
+            label: Attribution
+            type: string
+      - name: collabTitle
+        label: Collaboration banner heading
+        type: string
+      - name: collabText
+        label: Collaboration banner description
+        type: text
+
+settings:
+  content:
+    merge: true
