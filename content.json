@@ -1,6 +1,7 @@
-
 {
-  "brandName": "Dabba Story",
+    "brandName": "Dabba Story",
+  "logo": "dabba-story-logo.png",
+  "mobileLogo": "dabba-story-logo.png",
   "creator": "Nilanjana",
   "handle": "@the_dabbastory",
   "headlineLine1": "Food that feels",
