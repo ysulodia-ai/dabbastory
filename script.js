@@ -62,8 +62,26 @@ async function loadContent() {
   }
 }
 
+function applyDesignSettings(content) {
+  const d = content.design || {};
+  const root = document.documentElement;
+  const fonts = ['Times New Roman','Poppins','Arial','Georgia','Roboto','Open Sans','Lato','Montserrat','Playfair Display','Merriweather','Lora','Inter','Nunito Sans','Raleway','DM Sans'];
+  const heading = fonts.includes(d.headingFont) ? d.headingFont : 'Poppins';
+  const body = fonts.includes(d.bodyFont) ? d.bodyFont : 'Poppins';
+  root.style.setProperty('--heading-font', `"${heading}", Georgia, serif`);
+  root.style.setProperty('--body-font', `"${body}", Arial, sans-serif`);
+  const vars = { '--hero-size': d.heroSize || 64, '--section-size': d.sectionSize || 42, '--subheading-size': d.subheadingSize || 24, '--recipe-title-size': d.recipeTitleSize || 21, '--body-size': d.bodySize || 18, '--nav-size': d.navSize || 16, '--button-size': d.buttonSize || 16, '--testimonial-size': d.testimonialSize || 17, '--mobile-hero-size': d.mobileHeroSize || 40, '--mobile-section-size': d.mobileSectionSize || 30, '--mobile-body-size': d.mobileBodySize || 16 };
+  Object.entries(vars).forEach(([k,v]) => root.style.setProperty(k, `${Number(v)}px`));
+  root.style.setProperty('--teal', d.primaryColor || '#006b68');
+  root.style.setProperty('--yellow', d.accentColor || '#f6c744');
+  root.style.setProperty('--ink', d.textColor || '#17252b');
+  root.style.setProperty('--page', d.pageColor || '#ffffff');
+  root.style.setProperty('--soft', d.softColor || '#f3f7f6');
+}
+
 function render(content) {
 
+  applyDesignSettings(content);
   // LOGOS
   applyLogos(content);
 
@@ -241,7 +259,7 @@ function render(content) {
   }).join("");
 
   // TESTIMONIALS
-  const quotes = content.testimonials || [];
+  const quotes = (content.testimonials || []).filter(q => q.visible !== false);
 
   function showQuote(i) {
     if (!quotes.length) return;

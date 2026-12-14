@@ -1,5 +1,5 @@
 {
-    "brandName": "Dabba Story",
+  "brandName": "Dabba Story",
   "logo": "dabba-story-logo.png",
   "mobileLogo": "dabba-story-logo.png",
   "creator": "Nilanjana",
@@ -131,15 +131,33 @@
   "testimonials": [
     {
       "quote": "A thoughtful way to bring food stories and products together.",
-      "by": "Brand collaboration"
+      "by": "Brand collaboration",
+      "clientName": "",
+      "designation": "",
+      "company": "",
+      "photo": "",
+      "rating": "",
+      "visible": true
     },
     {
       "quote": "Approachable recipes with an inviting, homely feel.",
-      "by": "Community feedback"
+      "by": "Community feedback",
+      "clientName": "",
+      "designation": "",
+      "company": "",
+      "photo": "",
+      "rating": "",
+      "visible": true
     },
     {
       "quote": "Content that makes everyday cooking feel inspiring.",
-      "by": "Dabba Story"
+      "by": "Dabba Story",
+      "clientName": "",
+      "designation": "",
+      "company": "",
+      "photo": "",
+      "rating": "",
+      "visible": true
     }
   ],
   "collabTitle": "Let's create something delicious together!",
@@ -157,14 +175,62 @@
   ],
   "recipes": [],
   "brandPartners": [
-    {"name": "Daawat", "logo": "", "url": ""},
-    {"name": "Bluebird", "logo": "", "url": ""},
-    {"name": "Swadeshi Blessings", "logo": "", "url": ""},
-    {"name": "Desi Farms", "logo": "", "url": ""},
-    {"name": "Sanvito", "logo": "", "url": ""},
-    {"name": "Kudrat", "logo": "", "url": ""},
-    {"name": "Sweetch", "logo": "", "url": ""}
+    {
+      "name": "Daawat",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Bluebird",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Swadeshi Blessings",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Desi Farms",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Sanvito",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Kudrat",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Sweetch",
+      "logo": "",
+      "url": ""
+    }
   ],
   "reportingPeriod": "30-day snapshot",
-  "lastUpdated": ""
+  "lastUpdated": "",
+  "design": {
+    "headingFont": "Poppins",
+    "bodyFont": "Poppins",
+    "heroSize": 64,
+    "sectionSize": 42,
+    "subheadingSize": 24,
+    "recipeTitleSize": 21,
+    "bodySize": 18,
+    "navSize": 16,
+    "buttonSize": 16,
+    "testimonialSize": 17,
+    "mobileHeroSize": 40,
+    "mobileSectionSize": 30,
+    "mobileBodySize": 16,
+    "primaryColor": "#006b68",
+    "accentColor": "#f6c744",
+    "textColor": "#17252b",
+    "pageColor": "#ffffff",
+    "softColor": "#f3f7f6"
+  }
 }
