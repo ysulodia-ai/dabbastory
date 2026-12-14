@@ -44,6 +44,70 @@ content:
         label: About the creator
         type: text
 
+
+      - name: design
+        label: Design & Typography Settings
+        type: object
+        fields:
+          - name: headingFont
+            label: Heading font
+            type: select
+            options:
+              values: [Times New Roman, Poppins, Arial, Georgia, Roboto, Open Sans, Lato, Montserrat, Playfair Display, Merriweather, Lora, Inter, Nunito Sans, Raleway, DM Sans]
+          - name: bodyFont
+            label: Body font
+            type: select
+            options:
+              values: [Times New Roman, Poppins, Arial, Georgia, Roboto, Open Sans, Lato, Montserrat, Playfair Display, Merriweather, Lora, Inter, Nunito Sans, Raleway, DM Sans]
+          - name: heroSize
+            label: Hero headline size (desktop px)
+            type: number
+          - name: sectionSize
+            label: Section heading size (desktop px)
+            type: number
+          - name: subheadingSize
+            label: Subheading size (px)
+            type: number
+          - name: recipeTitleSize
+            label: Recipe title size (px)
+            type: number
+          - name: bodySize
+            label: Body text size (desktop px)
+            type: number
+          - name: navSize
+            label: Navigation size (px)
+            type: number
+          - name: buttonSize
+            label: Button text size (px)
+            type: number
+          - name: testimonialSize
+            label: Testimonial text size (px)
+            type: number
+          - name: mobileHeroSize
+            label: Hero headline size (mobile px)
+            type: number
+          - name: mobileSectionSize
+            label: Section heading size (mobile px)
+            type: number
+          - name: mobileBodySize
+            label: Body text size (mobile px)
+            type: number
+          - name: primaryColor
+            label: Primary brand colour (teal)
+            type: string
+          - name: accentColor
+            label: Accent brand colour (yellow)
+            type: string
+          - name: textColor
+            label: Main text colour
+            type: string
+          - name: pageColor
+            label: Page background colour
+            type: string
+          - name: softColor
+            label: Soft section background colour
+            type: string
+
       - name: banners
         label: Homepage banners
         type: object
@@ -214,6 +278,24 @@ content:
           - name: by
             label: Attribution
             type: string
+          - name: clientName
+            label: Client name
+            type: string
+          - name: designation
+            label: Client designation
+            type: string
+          - name: company
+            label: Company / brand
+            type: string
+          - name: photo
+            label: Client photograph
+            type: image
+          - name: rating
+            label: Rating (1–5)
+            type: string
+          - name: visible
+            label: Show testimonial
+            type: boolean
 
       - name: collabTitle
         label: Collaboration banner heading
